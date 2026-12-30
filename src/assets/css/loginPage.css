@@ -170,6 +170,29 @@
   border-width: 1px;
 }
 
+/* Secondary action under Sign In: a link back to the home page, styled as a quieter button. */
+.cancel-btn {
+  display: block;
+  box-sizing: border-box;
+  width: 80%;
+  margin: 12px auto 0;
+  padding: 12px;
+  background: transparent;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.cancel-btn:hover,
+.cancel-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: white;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .login-container {

@@ -56,3 +56,19 @@ describe("signed-in user name in the header", () => {
     expect(screen.queryByText("User1")).not.toBeInTheDocument();
   });
 });
+
+describe("cancelling sign-in", () => {
+  it("offers a Cancel link that returns to the home page without signing in", async () => {
+    const user = userEvent.setup();
+    renderAt("/login");
+
+    const cancel = screen.getByRole("link", { name: "Cancel" });
+    expect(cancel).toHaveAttribute("href", "/");
+
+    await user.click(cancel);
+
+    expect(screen.queryByRole("heading", { name: "Sign In" })).not.toBeInTheDocument();
+    expect(await screen.findByText("Loft History")).toBeInTheDocument();
+    expect(loginUser).not.toHaveBeenCalled();
+  });
+});
