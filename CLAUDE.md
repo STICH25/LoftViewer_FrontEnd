@@ -12,6 +12,10 @@ matching controller**. The two are deployed independently, so a mismatch only sh
 
 ## Commands
 
+> **Node 22.19 or newer is required** (`engines`, `.nvmrc`). The test environment (jsdom, via `undici` 8) calls
+> Node APIs added in 22.19, so `npm test` fails with "Cannot read properties of undefined (reading 'bind')"
+> and Vitest reports *no tests* on an older Node. The build and the production server are not affected.
+
 ```bash
 npm install
 npm run dev        # http://localhost:5173 (strict port: the API's dev CORS policy allows exactly this origin)
