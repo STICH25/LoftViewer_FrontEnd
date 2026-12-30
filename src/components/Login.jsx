@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 import { loginUser } from "../api/auth";
 import "../assets/css/loginPage.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
@@ -60,6 +61,9 @@ const LogInPage = ({ onLoginSuccess }) => {
           <button type="submit" className="login-btn">
             <span className="login-btn-text">Sign In</span>
           </button>
+          <Link to="/" className="cancel-btn">
+            <span className="login-btn-text">Cancel</span>
+          </Link>
         </form>
       </div>
     </div>
